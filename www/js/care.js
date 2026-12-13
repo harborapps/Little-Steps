@@ -121,16 +121,18 @@ export function foods() {
 }
 
 // ---------- Firsts memory book ----------
-export function firsts() {
+let firstsHost = null; // set when Firsts is shown inside the Baby tab
+export function firsts(host) {
+  firstsHost = host || null;
   let kid = activeKid();
-  const s = sheet('');
+  const s = host || sheet('');
   const draw = () => {
     const list = mine('firsts', kid).sort((a, b) => (a.date || '').localeCompare(b.date || ''));
-    s.innerHTML = `<button class="sheet-x" aria-label="Close">×</button><h2>Firsts</h2>${kidChips(s, kid, (k) => { kid = k; draw(); })}
+    s.innerHTML = `${host ? '' : '<button class="sheet-x" aria-label="Close">×</button><h2>Firsts</h2>'}${host ? '' : kidChips(s, kid, (k) => { kid = k; draw(); })}
       <p class="small muted">${esc(kidName(kid))}’s memory book. Photos stay on your phones and copy over when you sync.</p>
       <button class="btn full" id="fs-add">+ Add a first</button>
       <div class="firsts">${list.length ? list.map((f) => `<button class="first" data-id="${esc(f.id)}">${f.photo ? `<img alt="" data-ph="${esc(f.photo)}">` : `<div class="noph">${kidDot(kid?.color)}</div>`}<b>${esc(f.title)}</b><span>${esc(fmtDate(f.date, { month: 'short', day: 'numeric', year: 'numeric' }))}</span></button>`).join('') : '<div class="empty">No firsts yet — the first smile is usually around 6 weeks.</div>'}</div>`;
-    $('.sheet-x', s).onclick = closeSheet;
+    $('.sheet-x', s)?.addEventListener('click', closeSheet);
     s.querySelectorAll('img[data-ph]').forEach(async (img) => { const d = await getPhoto(img.dataset.ph); if (d) img.src = d; else img.replaceWith(Object.assign(document.createElement('div'), { className: 'noph', textContent: '📷' })); });
     $('#fs-add', s).onclick = () => editFirst({ kid: kid?.id, date: todayStr() });
     s.querySelectorAll('[data-id]').forEach((b) => b.onclick = () => editFirst(store.get('firsts', b.dataset.id)));
@@ -166,9 +168,9 @@ function editFirst(f) {
       photo = id;
     } else if (newPhoto === '') { if (photo) delPhoto(photo); photo = ''; }
     store.put('firsts', { ...f, title, date: $('#ef-d', s).value, note: $('#ef-n', s).value.trim(), photo });
-    firsts();
+    if (firstsHost?.isConnected) closeSheet(); else firsts();
   };
   $('#ef-del', s)?.addEventListener('click', async () => {
-    if (await ask('Delete this first on both phones?', 'Delete')) { if (f.photo) delPhoto(f.photo); store.remove('firsts', f.id); firsts(); }
+    if (await ask('Delete this first on both phones?', 'Delete')) { if (f.photo) delPhoto(f.photo); store.remove('firsts', f.id); if (firstsHost?.isConnected) closeSheet(); else firsts(); }
   });
 }

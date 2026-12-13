@@ -87,7 +87,7 @@ function edit(a) {
     <label class="f"><span>Time</span><input type="time" id="e-time" value="${esc(a.time || '')}"></label></div>
     <div class="grid2"><label class="f"><span>For</span><select id="e-who">${whoOptions(a)}</select></label>
     <label class="f"><span>Status</span><select id="e-status">${[['booked', 'Booked'], ['plan', 'To book'], ['done', 'Done']].map(([v, t]) => `<option value="${v}" ${(a.status === 'plan' || !a.status ? 'booked' : a.status) === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label></div>
-    <label class="f"><span>Where</span><select id="e-place"><option value="">—</option>${placesList.map((p) => `<option value="${esc(p.id)}" ${a.placeId === p.id ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select><span class="hint">Add doctors and hospitals in Places.</span></label>
+    <label class="f"><span>Where</span><select id="e-place"><option value="">—</option>${placesList.map((p) => `<option value="${esc(p.id)}" ${a.placeId === p.id ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select><span class="hint">Add doctors and hospitals in Family → Doctors & places.</span></label>
     <label class="f"><span>Questions to ask</span><textarea id="e-q" placeholder="Write them down as you think of them">${esc(a.questions || '')}</textarea></label>
     <label class="f"><span>Notes</span><textarea id="e-notes" placeholder="Results, weight, what the doctor said…">${esc(a.notes || '')}</textarea></label>
     <div class="row gap between">${a.id ? '<button class="btn ghost" id="e-del">Delete</button>' : '<span></span>'}<button class="btn" id="e-save">Save</button></div>`);

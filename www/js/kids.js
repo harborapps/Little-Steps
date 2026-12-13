@@ -11,6 +11,7 @@ export const genderLabel = (g) => (GENDERS.find(([v]) => v === g) || [])[1] || '
 export function genderRule(k, { isNew = false, atBirth = false } = {}) {
   if (k.gender === 'male' || k.gender === 'female') return (k.genderChanges || 0) < 1 ? 'change' : 'locked';
   if (isNew || atBirth) return 'set';
+  if (!k.dueDate) return 'set'; // added as already born, so there is no due date to be before
   return !k.birthDate && k.dueDate && todayStr() <= k.dueDate ? 'set' : 'closed';
 }
 function genderHtml(k, rule) {

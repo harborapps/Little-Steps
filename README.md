@@ -6,29 +6,15 @@ A private planner and guide for both parents — from the first positive test to
 
 ## What's inside
 
-| Tab | What it does |
+Five tabs, each thing in one obvious place:
+
+| Tab | What's there |
 | --- | --- |
-| **Today** | Pregnancy week and day, baby's size, days to go (or baby's age once born), next visit, today's feeds and diapers, tools |
-| **Guide** | Short, plain steps for both parents: first steps, checkups and tests, warning signs, labor, diapers, feeding, safe sleep, bathing, soothing, when to call the doctor, car seats, mom's recovery, dad/partner tips, milestones, solids, babyproofing, teeth. Searchable. |
-| **Visits** | Prenatal, postpartum and well-baby checkups. One tap adds the usual schedule as "to book" reminders; mark them booked, add questions to ask, notes, add to the phone's calendar |
-| **Places** | Map of the OB, hospital, pediatrician, pharmacy and more, with call and directions buttons; contacts (grandparents, babysitter…); emergency numbers |
-| **Log** | Feeds (bottle, breast with timer, solids), diapers, sleep timer, pumping, medicine, temperature, growth, notes |
-
-**Pregnancy & birth tools:** It's time (Google Maps directions from where you are to your chosen hospital, call and text buttons), contraction timer, kick counter, birth plan builder (share or print), baby name list both parents rate, hospital bag.
-
-**Baby tools:** growth chart on WHO percentile curves, shots & health record, new foods and allergen tracker, breast milk stash with storage times, Firsts memory book with photos (photos sync phone to phone too), milestones, medicine timer showing when the next dose is allowed.
-
-**Family tools:** shared to-dos, mom's health log (blood pressure alerts, symptoms, mood), babysitter card to share, baby essentials by age, after-birth paperwork with due dates, babyproofing, emergency numbers.
-
-**Comfort & privacy:** PIN lock, dim red night mode, backup reminders, feeding and medicine reminders (Android app). Tip jar in Settings (PayPal, Cash App).
-
-**Up to 6 children:** twins, triplets, or siblings added over the years. Each child has a name, color, due or birth date, gender (Boy or Girl — can be added before the due date and changed only once), their own log, milestones and checkups; switch between them with the chips at the top. Twins with the same due date share mom's visits and can be marked born together.
-
-**Shop links:** checklist items you might buy (car seat, diapers, bottles, babyproofing gear…) have an Amazon Shop link with the Associates tag. Any item a parent adds gets one too, and a pasted Amazon product link is tagged automatically. All Amazon links go through `www/js/shop.js`; the tag lives in `www/js/config.js`. As an Amazon Associate I earn from qualifying purchases.
-
-**How-to tour:** a 12-step walkthrough opens the first time the app starts; re-open it from Settings → How to use the app, or the Guide tab.
-
-**Tools:** contraction timer with a 5-1-1 check, kick counter, hospital bag and before-baby checklists, CDC milestone checklists, emergency numbers.
+| **Today** | Pregnancy week and size, or each child's age; It's time button late in pregnancy; today's feeds and diapers; next visit; your to-dos; shortcuts |
+| **Guide** | Short, searchable steps for both parents, from first steps in pregnancy to babyproofing |
+| **Visits** | Prenatal, postpartum and well-child checkups with "to book" reminders, questions to ask, calendar export |
+| **Baby** | **Log** (feeding & diaper log with timers and a 7-day summary) · **Growth** (chart on WHO curves from birth to 2 and CDC curves from 2 to 20, plus milestones) · **Health** (shots record, medicine timer, new foods, milk stash) · **Bedtime** (picture routine chart kids tap through) · **Firsts** (memory book with photos) |
+| **Family** | **Places** (doctors on a map with call and directions) · **People** · **Emergency** (numbers + family emergency plan card) · **Sitter** (babysitter info sheet maker) · **Plans** (to-dos, mom's health, paperwork, checklists, birth plan, baby names) |
 
 ## How the two phones sync (no servers)
 

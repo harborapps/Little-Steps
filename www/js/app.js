@@ -10,27 +10,32 @@ import { WEEKS, MILESTONES } from './content.js';
 import { openSync, exportFile, importFile } from './sync.js';
 import * as guide from './guide.js';
 import * as visits from './visits.js';
-import * as places from './places.js';
 import * as log from './log.js';
+import { baby, family } from './tabs.js';
 import * as tools from './tools.js';
 import { openTutorial, shouldAutoOpen } from './tutorial.js';
 
 document.title = APP_NAME;
 $('#app-name').textContent = APP_NAME;
 
-const views = { today: { render: renderToday }, guide, visits, places, log };
-let current = null;
+const views = { today: { render: renderToday }, guide, visits, baby, family };
+const OLD = { log: 'baby-log', places: 'family-places' }; // links from earlier versions
+let current = null, currentSub = '';
 
+// Hash is "#tab" or "#tab-section", e.g. #baby-growth
 function route() {
-  const name = (location.hash || '#today').slice(1);
-  const v = views[name] ? name : 'today';
+  let name = (location.hash || '#today').slice(1);
+  if (OLD[name]) { location.replace('#' + OLD[name]); return; }
+  const [tab, sub = ''] = name.split(/-(.*)/s);
+  const v = views[tab] ? tab : 'today';
   closeSheet();
   current?.cleanup?.();
   current = views[v];
+  currentSub = sub;
   for (const a of $$('.tabs a')) a.classList.toggle('on', a.dataset.tab === v);
   const el = $('#view');
   el.innerHTML = '';
-  current.render(el);
+  current.render(el, sub);
   window.scrollTo(0, 0);
 }
 window.addEventListener('hashchange', route);
@@ -39,7 +44,7 @@ function rerender() {
   current?.cleanup?.();
   const el = $('#view');
   el.innerHTML = '';
-  current?.render(el);
+  current?.render(el, currentSub);
   window.scrollTo(0, y);
 }
 document.addEventListener('bf:rerender', rerender);
@@ -47,12 +52,7 @@ store.on((cols) => {
   if (cols.includes('family') || cols.includes('*')) ensureKids(); // data from the single-baby version
   // re-render the current screen when data changes (e.g. after a sync), unless the user is typing in it
   if (document.activeElement?.closest?.('#view input, #view textarea, #view select')) return;
-  const y = window.scrollY;
-  current?.cleanup?.();
-  const el = $('#view');
-  el.innerHTML = '';
-  current?.render(el);
-  window.scrollTo(0, y);
+  rerender();
 });
 document.addEventListener('bf:storage-full', () => toast('Phone storage for this app is full. Export a backup and delete old log entries.', 5000));
 
@@ -140,10 +140,18 @@ function renderToday(el) {
     html += `<div class="card sun"><div class="row between gap wrap"><div><b>Save a backup</b><div class="small">${bk ? `Last backup ${esc(ago(bk))}.` : 'No backup file yet.'} Keep a copy somewhere safe in case a phone is lost.</div></div><div class="row gap"><button class="btn ghost small" id="t-bk-later">Later</button><button class="btn small" id="t-bk">Save</button></div></div></div>`;
   }
 
+  // Shortcuts: only what fits right now. Everything else lives in the Baby and Family tabs.
   const anyPregnant = list.some((k) => k.dueDate && !k.birthDate);
+  const anyBorn = list.some((k) => k.birthDate);
   const tile = (t) => `<button class="tile" data-tool="${t.id}"><i>${t.icon}</i>${esc(t.label)}</button>`;
-  const groups = [['p', 'Pregnancy & birth'], ['b', 'Baby'], ['f', 'Family']].filter(([g]) => g !== 'p' || anyPregnant || !list.length);
-  html += groups.map(([g, title]) => `<div class="sec-title"><h2>${title}</h2></div><div class="tiles">${tools.TILES.filter((t) => t.group === g).map(tile).join('')}</div>`).join('');
+  if (anyPregnant) html += `<div class="sec-title"><h2>Pregnancy & birth</h2><a class="small" href="#family-plans">More plans</a></div><div class="tiles">${tools.TILES.filter((t) => t.group === 'p').map(tile).join('')}</div>`;
+  if (list.length) {
+    const quick = [
+      anyBorn && ['#baby-log', 'Feed & diaper log'], anyBorn && ['#baby-growth', 'Growth chart'], anyBorn && ['#baby-bedtime', 'Bedtime chart'],
+      ['#family-sitter', 'Babysitter sheet'], ['#family-emergency', 'Emergency plan'], ['#family-plans', 'To-dos & checklists'],
+    ].filter(Boolean);
+    html += `<div class="sec-title"><h2>Jump to</h2></div><div class="jump">${quick.map(([h, t]) => `<a class="chip" href="${h}">${esc(t)}</a>`).join('')}</div>`;
+  }
 
   const last = prefs.lastSync;
   html += `<div class="card flat" style="margin-top:14px"><div class="row between gap"><div><b>Two phones, one plan</b><div class="small muted">${last ? `Last synced ${esc(ago(last))}` : 'Not synced yet. Data stays on this phone until you sync.'}</div></div><button class="btn alt small" id="t-sync">Sync</button></div></div>`;
@@ -183,7 +191,7 @@ function openSettings() {
     <div class="card flat"><h3>This phone only</h3>
       <label class="f"><span>I am</span><select id="s-role">${['', 'Mom', 'Dad', 'Partner', 'Grandparent', 'Caregiver'].map((r) => `<option ${p.role === r ? 'selected' : ''} value="${r}">${r || 'Not set'}</option>`).join('')}</select></label>
       <label class="f"><span>Appearance</span><select id="s-theme">${[['', 'Match phone'], ['light', 'Light'], ['dark', 'Dark']].map(([v, t]) => `<option value="${v}" ${(p.theme || '') === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
-      <label class="f"><span>Map</span><select id="s-map"><option value="on" ${p.map !== 'off' ? 'selected' : ''}>Show map in Places</option><option value="off" ${p.map === 'off' ? 'selected' : ''}>Hide map (fully offline)</option></select>
+      <label class="f"><span>Map</span><select id="s-map"><option value="on" ${p.map !== 'off' ? 'selected' : ''}>Show map in Family → Doctors & places</option><option value="off" ${p.map === 'off' ? 'selected' : ''}>Hide map (fully offline)</option></select>
       <span class="hint">Map pictures load from OpenStreetMap, which only sees the map area you look at — never your saved data.</span></label></div>
     <div class="card flat"><h3>Privacy & comfort</h3>
       <div class="row between gap"><div><b>PIN lock</b><div class="small muted">${hasPin() ? 'On — locks after a minute in the background' : 'Off'}</div></div><button class="btn ghost small" id="s-pin">${hasPin() ? 'Turn off' : 'Set PIN'}</button></div>

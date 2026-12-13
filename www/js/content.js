@@ -284,6 +284,11 @@ export const CHECKLISTS = {
     ['Home', [['Crib or bassinet with firm mattress', 'bassinet firm mattress'], ['Car seat installed and checked', 'infant car seat'], ['Diapers (newborn + size 1), wipes, diaper cream', 'newborn diapers'], ['Bottles, burp cloths, formula or pump supplies', 'newborn baby bottles'], ['Rectal thermometer', 'baby rectal thermometer'], ['Smoke and CO alarms tested', 'smoke and carbon monoxide detector']]],
     ['Paperwork', ['Plan work leave (both parents)', 'Know how to add baby to insurance', 'Freezer meals and help lined up']],
   ] },
+  gobag: { title: 'Emergency go-bag', groups: [
+    ['Basics (3 days for everyone)', [['Water — 1 gallon per person per day', 'emergency water pouches'], ['Non-perishable food', 'emergency food supply'], ['Flashlight or headlamp', 'led headlamp'], ['Extra batteries', 'aa batteries'], ['Battery or crank radio', 'emergency crank radio'], ['First-aid kit', 'first aid kit family'], ['Phone power bank and cables', 'power bank'], ['Whistle', 'emergency whistle'], 'Cash in small bills']],
+    ['Baby & kids', [['Diapers and wipes (3+ days)', 'diapers'], ['Formula, bottles and clean water — or pump supplies', 'ready to feed formula'], ['Baby carrier', 'baby carrier'], 'Change of clothes for each child', 'A comfort toy or blanket', ['Kids’ fever reducer and a thermometer', 'baby thermometer']]],
+    ['Papers & health', ['Copies of IDs, insurance cards and birth certificates (in a zip bag)', 'A week of everyone’s medicines', 'Printed emergency plan and phone numbers', ['Glasses or contacts and solution', 'contact lens case travel']]],
+  ] },
   proof: { title: 'Babyproofing', groups: [
     ['Before crawling (about 6 months)', [['Anchor dressers, bookcases and TVs to the wall', 'furniture anti tip kit'], ['Outlet covers', 'outlet covers baby proofing'], ['Cabinet and drawer locks', 'baby cabinet locks'], ['Gates at the top and bottom of stairs', 'baby gate stairs'], ['Blind cords out of reach (or cordless blinds)', 'cord wraps for blinds child safety'], ['Corner guards on sharp tables', 'corner guards baby']]],
     ['Safe storage', [['Medicines locked up high', 'medicine lock box'], 'Cleaners and chemicals up high or locked', 'Button batteries and magnets out of reach', 'Poison Control saved: 1-800-222-1222']],

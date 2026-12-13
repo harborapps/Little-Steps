@@ -30,13 +30,21 @@ export const TILES = [
   { id: 'sos', group: 'f', label: 'Emergency numbers', icon: ico('<path d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.5 5.5a2 2 0 0 1 2-2z"/>') },
 ];
 
+// Some tools live on a tab section; others open as a sheet.
+const ROUTES = { growth: 'baby-growth', bedtime: 'baby-bedtime', firsts: 'baby-firsts', sitter: 'family-sitter', emergencyplan: 'family-emergency', sos: 'family-emergency' };
 export async function open(id) {
-  const local = { contractions, kicks, bag: () => checklist('bag'), before: () => checklist('before'), proof: () => checklist('proof'), milestones, sos, essentials };
+  if (ROUTES[id]) { closeSheet(); location.hash = '#' + ROUTES[id]; return; }
+  if (id === 'med' || id === 'temp') {
+    closeSheet();
+    if (location.hash !== '#baby-log') location.hash = '#baby-log';
+    setTimeout(() => document.querySelector(`[data-q=${id}]`)?.click(), 250);
+    return;
+  }
+  const local = { contractions, kicks, bag: () => checklist('bag'), before: () => checklist('before'), proof: () => checklist('proof'), gobag: () => checklist('gobag'), milestones, sos, essentials };
   if (local[id]) return local[id]();
-  const plan = ['itstime', 'names', 'mom', 'plan', 'todos', 'paperwork', 'sitter'];
-  if (plan.includes(id)) { const m = await import('./plan.js'); return ({ itstime: m.itsTime, names: m.names, mom: m.momHealth, plan: m.birthPlan, todos: m.todos, paperwork: m.paperwork, sitter: m.sitterCard })[id](); }
-  if (['shots', 'foods', 'milk', 'firsts'].includes(id)) return (await import('./care.js'))[id]();
-  if (id === 'growth') return (await import('./growth.js')).openGrowth();
+  const plan = ['itstime', 'names', 'mom', 'plan', 'todos', 'paperwork'];
+  if (plan.includes(id)) { const m = await import('./plan.js'); return ({ itstime: m.itsTime, names: m.names, mom: m.momHealth, plan: m.birthPlan, todos: m.todos, paperwork: m.paperwork })[id](); }
+  if (['shots', 'foods', 'milk'].includes(id)) return (await import('./care.js'))[id]();
 }
 
 function essentials() {
@@ -214,5 +222,5 @@ function sos() {
   const tel = (n) => n.replace(/[^\d+]/g, '');
   const row = (l, n) => `<div class="item"><div class="body"><div class="title">${esc(l)}</div><div class="meta">${esc(n)}</div></div><a class="btn small" href="tel:${esc(tel(n))}">Call</a></div>`;
   sheet(`<h2>Emergency numbers</h2><div class="card alert small"><b>Life-threatening? Call 911.</b></div><div class="list">${EMERGENCY.map(([l, n]) => row(l, n)).join('')}${docs.map((p) => row(p.name, p.phone)).join('')}</div>
-    ${docs.length ? '' : '<p class="small muted">Save your OB and pediatrician in Places and they show up here too.</p>'}`);
+    ${docs.length ? '' : '<p class="small muted">Save your OB and pediatrician in Family → Doctors & places and they show up here too.</p>'}`);
 }

@@ -259,3 +259,47 @@ html[data-night] body{filter:brightness(.75)}
 .pad{display:grid;grid-template-columns:repeat(3,72px);gap:14px;justify-content:center;margin-bottom:16px}
 .pad button{width:72px;height:72px;border-radius:50%;border:0;background:var(--card);box-shadow:var(--shadow);font-size:26px;font-weight:700;cursor:pointer;color:var(--ink)}
 .pad button:active{background:var(--line)}
+
+/* v1.6 navigation: tab sections */
+a.chip{color:var(--ink);text-decoration:none}
+a.chip.on{color:var(--bg)}
+.seg.sections{position:sticky;top:calc(61px + env(safe-area-inset-top));z-index:5;background:var(--bg);margin:0 calc(-1 * max(16px,env(safe-area-inset-left)));padding:6px max(16px,env(safe-area-inset-left)) 8px;scroll-snap-type:x proximity}
+.seg.sections .chip{scroll-snap-align:start}
+.jump{display:flex;flex-wrap:wrap;gap:8px}
+.jump .chip{min-height:40px}
+button.item.tool-row{width:100%;text-align:left;cursor:pointer;align-items:center;font:inherit;color:inherit}
+.tool-ico{flex:none;width:44px;height:44px;border-radius:14px;background:var(--coral-soft);display:grid;place-items:center;font-size:22px}
+.tool-row:nth-child(3n+2) .tool-ico{background:var(--sky-soft)}.tool-row:nth-child(3n) .tool-ico{background:var(--sun-soft)}
+.chev{flex:none;width:9px;height:9px;border-right:2px solid var(--muted);border-top:2px solid var(--muted);transform:rotate(45deg);margin-right:6px}
+
+/* bedtime chart */
+.stars-row{display:flex;gap:4px;font-size:26px;margin:10px 0;color:var(--line);flex-wrap:wrap}
+.stars-row .on{color:var(--sun)}
+.bt-steps{display:flex;flex-direction:column;gap:10px;margin:8px 0 12px}
+.bt-step{display:flex;align-items:center;gap:14px;width:100%;min-height:76px;padding:12px 14px;border-radius:20px;border:2px solid var(--line);background:var(--card);text-align:left;cursor:pointer;font:inherit;color:inherit;transition:transform .15s}
+.bt-step:active{transform:scale(.98)}
+.bt-ico{font-size:38px;line-height:1;flex:none;width:48px;text-align:center}
+.bt-t{flex:1;display:flex;flex-direction:column}
+.bt-t b{font-size:19px}.bt-t small{color:var(--muted);font-size:13px}
+.bt-check{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--line);color:var(--muted)}
+.bt-step.done{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--card))}
+.bt-step.done .bt-check{background:var(--ok);color:#fff;font-size:22px}
+.bt-step.done .bt-t b{text-decoration:line-through;color:var(--muted)}
+.bt-done{text-align:center}.big-emoji{font-size:48px;line-height:1.2}
+.bt-row{align-items:flex-start}
+.bt-icon-btn{flex:none;width:52px;height:52px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);font-size:28px;cursor:pointer}
+.bt-icons{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.bt-icons button{width:44px;height:44px;font-size:24px;border:0;border-radius:10px;background:var(--bg);cursor:pointer}
+
+/* plan / sitter cards */
+pre.plan-card{white-space:pre-wrap;font:15px/1.55 var(--font);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:0 0 14px;overflow-wrap:anywhere}
+@media print{
+  body.printing>*:not(.sheet-wrap){display:none!important}
+  body.printing{padding:0;background:#fff}
+  body.printing .sheet-wrap{position:static;background:none;display:block}
+  body.printing .sheet{max-height:none;overflow:visible;transform:none;box-shadow:none;border-radius:0;padding:0;background:#fff;color:#000}
+  body.printing .sheet-x,body.printing .no-print{display:none!important}
+  body.printing pre.plan-card{border:0;background:#fff;color:#000;font-size:12pt}
+  html[data-night]::after{display:none}
+}
+.sec-h{font-size:20px;margin:4px 2px 10px}

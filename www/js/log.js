@@ -105,16 +105,36 @@ export function summaryCard() {
   const s = todayStats(k?.id);
   const lastFeed = entries(k?.id).find((e) => e.type === 'feed');
   const lastDiaper = entries(k?.id).find((e) => e.type === 'diaper');
-  return `<div id="t-log">${runningHtml('*')}<div class="card"><div class="row between gap"><h3 style="margin:0">${multi() ? esc(kidName(k)) + ' today' : 'Today'}</h3><a href="#log" class="small">Full log</a></div>
+  return `<div id="t-log">${runningHtml('*')}<div class="card"><div class="row between gap"><h3 style="margin:0">${multi() ? esc(kidName(k)) + ' today' : 'Today'}</h3><a href="#baby-log" class="small">Full log</a></div>
     <p class="small muted">${lastFeed ? `Last feed ${esc(ago(lastFeed.t))}` : 'No feeds logged'} · ${lastDiaper ? `last diaper ${esc(ago(lastDiaper.t))}` : 'no diapers logged'}</p>
     <div class="stats"><div><b>${s.feeds}</b><span>feeds</span></div><div><b>${s.wet}</b><span>wet</span></div><div><b>${s.dirty}</b><span>dirty</span></div><div><b>${(s.sleep / 3600000).toFixed(1)}</b><span>hrs sleep</span></div></div>
     <div style="margin-top:12px">${quickHtml()}</div></div></div>`;
 }
 export function bindSummary(el) { const r = $('#t-log', el); if (r) wire(r); }
 
+// Feeding & diaper summary for the last 7 days (what the pediatrician asks about).
+function weekHtml(kid) {
+  const es = entries(kid);
+  if (!es.some((e) => e.type === 'feed' || e.type === 'diaper')) return '';
+  const rows = [];
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(); d.setDate(d.getDate() - i);
+    const k = todayStr(d);
+    const day = es.filter((e) => dayKey(e.t) === k);
+    const feeds = day.filter((e) => e.type === 'feed');
+    const oz = feeds.reduce((a, e) => a + Number(e.oz || 0), 0);
+    const mins = feeds.reduce((a, e) => a + (e.mins ? Number(e.mins) : e.end ? (e.end - e.t) / 60000 : 0), 0);
+    const wet = day.filter((e) => e.type === 'diaper' && (e.kind === 'wet' || e.kind === 'both')).length;
+    const dirty = day.filter((e) => e.type === 'diaper' && (e.kind === 'dirty' || e.kind === 'both')).length;
+    rows.push(`<tr><td>${i === 0 ? 'Today' : esc(d.toLocaleDateString(undefined, { weekday: 'short', month: 'numeric', day: 'numeric' }))}</td><td>${feeds.length}</td><td>${oz ? oz.toFixed(1) : '—'}</td><td>${mins ? Math.round(mins) : '—'}</td><td>${wet}</td><td>${dirty}</td></tr>`);
+  }
+  return `<details class="topic" style="margin-top:12px"><summary>Feeding & diaper summary · last 7 days</summary><div class="in scroll"><table class="t"><thead><tr><th>Day</th><th>Feeds</th><th>Bottle oz</th><th>Nursing min</th><th>Wet</th><th>Dirty</th></tr></thead><tbody>${rows.join('')}</tbody></table>
+    <p class="hint">By day 5–6, most babies have 6 or more wet diapers a day. Fewer wet diapers, or a baby who won’t feed, is a reason to call the pediatrician.</p></div></details>`;
+}
+
 const statsHtml = (s, label = 'feeds today') => `<div class="stats"><div><b>${s.feeds}</b><span>${label}</span></div><div><b>${s.wet}</b><span>wet</span></div><div><b>${s.dirty}</b><span>dirty</span></div><div><b>${(s.sleep / 3600000).toFixed(1)}</b><span>hrs sleep</span></div></div>`;
 
-export function render(el) {
+export function render(el, { embedded = false } = {}) {
   const b = babyState();
   const list = kids();
   const all_ = showAll && list.length > 1;
@@ -124,19 +144,19 @@ export function render(el) {
   const shown = all.filter((e) => e.t >= cutoff);
   const groups = {};
   for (const e of shown) (groups[dayKey(e.t)] ||= []).push(e);
-  el.innerHTML = `<h1>${list.length > 1 ? 'Log' : 'Baby log'}</h1>
+  el.innerHTML = `${embedded ? '' : `<h1>${list.length > 1 ? 'Log' : 'Baby log'}</h1>`}
     ${switcherHtml({ withAll: true, allOn: all_ })}
     ${b.mode !== 'born' && !all_ ? `<p class="muted">Track feeds, diapers and sleep once baby is here — both phones see the same log after a sync. Pediatricians often ask how many feeds and wet diapers baby has had.</p>` : ''}
     ${runningHtml(kid)}
     ${all_ ? `<p class="small muted">Pick a child above to log for them.</p>${list.map((k) => `<div class="day-h">${kidDot(k.color)}${esc(kidName(k, list))}</div>${statsHtml(todayStats(k.id))}`).join('')}`
-      : `${quickHtml()}<div style="margin-top:12px">${statsHtml(todayStats(kid))}</div>`}
+      : `${quickHtml()}<div style="margin-top:12px">${statsHtml(todayStats(kid))}</div>${weekHtml(kid)}`}
     ${Object.keys(groups).length ? Object.entries(groups).map(([d, list]) => `<div class="day-h">${d === todayStr() ? 'Today' : esc(parseDate(d).toLocaleDateString(undefined, { weekday: 'long', month: 'short', day: 'numeric' }))}</div>
       <div class="list">${list.map((e) => `<button class="item" style="text-align:left;cursor:pointer;width:100%" data-le="${esc(e.id)}"><div class="when"><small>${esc(TYPES[e.type]?.icon || '•')}</small>${esc(fmtClock(e.t).replace(/\s?[AP]M$/i, ''))}<small>${esc(fmtClock(e.t).match(/[AP]M$/i)?.[0] || '')}</small></div><div class="body"><div class="title">${esc(describe(e))}</div><div class="meta">${all_ ? kidDot(list.find((k) => k.id === kidOf(e))?.color) : ''}${[all_ ? nameOf(e) : '', e.note, e.by].filter(Boolean).map(esc).join(' · ')}</div></div></button>`).join('')}</div>`).join('') : `<div class="empty">Nothing logged in the last ${days} days.</div>`}
     ${all.length > shown.length ? `<button class="btn ghost full" id="l-more" style="margin-top:12px">Show older</button>` : ''}`;
   const w = wrap(el);
   wire(w);
-  bindSwitcher(w, (id) => { showAll = id === '*'; render(el); });
-  $('#l-more', el)?.addEventListener('click', () => { days += 7; render(el); });
+  bindSwitcher(w, (id) => { showAll = id === '*'; render(el, { embedded }); });
+  $('#l-more', el)?.addEventListener('click', () => { days += 7; render(el, { embedded }); });
 }
 // bind on a fresh inner wrapper so re-renders never stack listeners on #view
 function wrap(el) {
@@ -242,7 +262,7 @@ function edit(e) {
         const ped = store.all('places').find((p) => p.type === 'Pediatrician' && p.phone);
         sheet(`<div class="card alert"><h2>Call the pediatrician now</h2><p>A temperature of 100.4°F (38°C) or higher in a baby under 3 months needs a call right away, day or night.</p>
           <p><b>Call 911</b> if baby has trouble breathing, blue or gray lips, won’t wake up, or has a seizure.</p></div>
-          <div class="list">${ped ? `<a class="btn full" href="tel:${esc(ped.phone.replace(/[^\d+]/g, ''))}">Call ${esc(ped.name)}</a>` : '<p class="small">Tip: save the pediatrician in Places so this button can call them.</p>'}<a class="btn danger full" href="tel:911">Call 911</a></div>`);
+          <div class="list">${ped ? `<a class="btn full" href="tel:${esc(ped.phone.replace(/[^\d+]/g, ''))}">Call ${esc(ped.name)}</a>` : '<p class="small">Tip: save the pediatrician in Family → Doctors & places so this button can call them.</p>'}<a class="btn danger full" href="tel:911">Call 911</a></div>`);
       }
     }
   };

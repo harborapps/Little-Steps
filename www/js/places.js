@@ -2,7 +2,6 @@ import { store } from './store.js';
 import { $, esc, sheet, closeSheet, toast, ask, getPrefs, isIOS } from './util.js';
 import { PLACE_TYPES, PERSON_TYPES, EMERGENCY } from './content.js';
 
-let tab = 'places';
 let map = null;
 const TILE = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
 const ATTR = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';
@@ -20,20 +19,15 @@ const pin = (cls = '') => window.L.divIcon({ className: '', html: `<div class="p
 
 export function cleanup() { map?.remove(); map = null; }
 
-export function render(el) {
+// Rendered inside the Family tab. sub: 'places' | 'people'
+export function renderSection(el, sub) {
   cleanup();
-  el.innerHTML = `<div class="row between gap"><h1>Places</h1><button class="btn" id="pl-add">+ Add</button></div>
-    <div class="seg">${[['places', 'Doctors & places'], ['people', 'People'], ['sos', 'Emergency']].map(([k, t]) => `<button class="chip ${tab === k ? 'on' : ''}" data-t="${k}">${t}</button>`).join('')}</div>
-    <div id="pl-body"></div>`;
-  el.querySelectorAll('[data-t]').forEach((c) => c.onclick = () => { tab = c.dataset.t; render(el); });
-  const add = $('#pl-add', el);
-  if (tab === 'sos') add.hidden = true;
-  add.onclick = () => (tab === 'people' ? editPerson({}) : editPlace({}));
+  el.innerHTML = `<div class="row between gap"><p class="small muted" style="margin:0">${sub === 'people' ? 'Family, sitters, helpers — anyone you might need fast.' : 'Doctors, hospital, pharmacy and more — with call and directions buttons.'}</p><button class="btn" id="pl-add">+ Add</button></div><div id="pl-body" style="margin-top:12px"></div>`;
+  $('#pl-add', el).onclick = () => (sub === 'people' ? editPerson({}) : editPlace({}));
   const body = $('#pl-body', el);
-  if (tab === 'places') renderPlaces(body);
-  else if (tab === 'people') renderPeople(body);
-  else renderSos(body);
+  if (sub === 'people') renderPeople(body); else renderPlaces(body);
 }
+export { renderSos };
 
 function renderPlaces(body) {
   const list = store.all('places').sort((a, b) => PLACE_TYPES.indexOf(a.type) - PLACE_TYPES.indexOf(b.type) || (a.name || '').localeCompare(b.name || ''));

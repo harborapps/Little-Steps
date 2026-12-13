@@ -39,7 +39,7 @@ function steps() {
     { icon: I.home, title: 'Today', go: 'today', points: [
       'Pregnancy: the week, baby’s size, days to go. After birth: baby’s age and today’s feeds and diapers.',
       'Your next visit is always on this page.',
-      'Tools below are grouped: <b>Pregnancy & birth</b> (birth plan, baby names, kick counter…), <b>Baby</b> (growth chart, shots, new foods, milk stash, firsts) and <b>Family</b> (to-dos, mom’s health, babysitter card, essentials, paperwork).',
+      'While expecting, the <b>Pregnancy & birth</b> tools are right here. <b>Jump to</b> takes you straight to the log, growth chart, bedtime chart, sitter sheet and emergency plan.',
     ] },
     { icon: I.book, title: 'Guide', go: 'guide', points: [
       'Short steps on everything from diapers and feeding to safe sleep and labor.',
@@ -51,15 +51,15 @@ function steps() {
       'When you book one, tap <b>Booked it</b> and enter the real date and time.',
       'Write <b>questions to ask</b> before the visit and notes after. <b>Add to calendar</b> puts it in your phone’s calendar with reminders.',
     ] },
-    { icon: I.pin, title: 'Places', go: 'places', points: [
-      'Tap <b>+ Add</b> for the OB, hospital, pediatrician and pharmacy.',
-      'Put it on the map: tap the little map, or use <b>Find address on map</b>.',
-      'Every place gets <b>Call</b> and <b>Directions</b> buttons. <b>People</b> holds family and sitters; <b>Emergency</b> has key numbers.',
+    { icon: I.bottle, title: 'Baby tab', go: 'baby-log', points: [
+      '<b>Feed & diaper log</b>: one tap to log a feed, diaper, sleep, pumping, medicine, temperature or growth. Tap any entry to fix it.',
+      '<b>Growth</b>: weight and height on the percentile curves, from birth to 20 years, plus the milestone checklist.',
+      '<b>Health</b>: shots record, medicine timer, new foods, milk stash. <b>Bedtime</b>: a picture chart kids tap through each night. <b>Firsts</b>: the memory book.',
     ] },
-    { icon: I.bottle, title: 'Log', go: 'log', points: [
-      'One tap to log a feed, diaper, sleep, pumping, medicine, temperature or growth.',
-      '<b>Sleep</b> starts a timer — tap <b>Woke up</b> to stop it. Breastfeeding has a timer too.',
-      'Tap any entry to fix or delete it. With more than one child, pick the child first; <b>Everyone</b> shows them all.',
+    { icon: I.pin, title: 'Family tab', go: 'family-places', points: [
+      '<b>Doctors & places</b> on a map with Call and Directions buttons, and <b>People</b> for family and sitters.',
+      '<b>Emergency plan</b>: emergency numbers plus your family’s meeting places and out-of-area contact, as a card to share.',
+      '<b>Babysitter sheet</b>: fill it in once, then share or print a one-page sheet. <b>Plans & lists</b>: to-dos, mom’s health, checklists, paperwork.',
     ] },
     { icon: I.timer, title: 'When labor starts', points: [
       'Tap <b>It’s time</b> for Google Maps directions from where you are to your hospital, plus call and text buttons.',
