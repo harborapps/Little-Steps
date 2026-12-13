@@ -37,8 +37,8 @@ The only things that touch the internet: map pictures (OpenStreetMap sees which 
 
 ## Install
 
-- **Android:** download [LittleSteps.apk](https://github.com/jbecher728/Little-Steps/releases/latest/download/LittleSteps.apk) on the phone and open it.
-- **iPhone:** open **https://jbecher728.github.io/Little-Steps/** in Safari → Share → **Add to Home Screen**. It works offline after the first visit.
+- **Android:** download [LittleSteps.apk](https://github.com/harborapps/Little-Steps/releases/latest/download/LittleSteps.apk) on the phone and open it.
+- **iPhone:** open **https://harborapps.github.io/Little-Steps/** in Safari → Share → **Add to Home Screen**. It works offline after the first visit.
 
 ## Builds
 

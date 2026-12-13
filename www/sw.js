@@ -1,5 +1,5 @@
 // Offline cache for the web version. Bump VERSION on every release.
-const VERSION = 'ls-1.6.0';
+const VERSION = 'ls-1.6.1';
 const FILES = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
   'js/app.js', 'js/config.js', 'js/util.js', 'js/store.js', 'js/sync.js', 'js/content.js', 'js/baby.js', 'js/kids.js', 'js/tutorial.js', 'js/shop.js', 'js/growth.js', 'js/who-lms.js', 'js/photos.js', 'js/plan.js', 'js/care.js', 'js/lock.js', 'js/remind.js', 'js/cdc-lms.js', 'js/bedtime.js', 'js/emergency.js', 'js/sitter.js', 'js/tabs.js',
@@ -17,7 +17,9 @@ self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.origin !== location.origin) return; // map tiles etc. go straight to the network
   e.respondWith(
-    fetch(e.request).then((res) => {
+    fetch(e.request).then(async (res) => {
+      // Only keep good responses; if the site is missing (404) or erroring, keep using the saved copy.
+      if (!res.ok) return (await caches.match(e.request, { ignoreSearch: true })) || res;
       const copy = res.clone();
       caches.open(VERSION).then((c) => c.put(e.request, copy));
       return res;
