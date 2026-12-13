@@ -16,6 +16,14 @@ Five tabs, each thing in one obvious place:
 | **Baby** | **Log** (feeding & diaper log with timers and a 7-day summary) · **Growth** (chart on WHO curves from birth to 2 and CDC curves from 2 to 20, plus milestones) · **Health** (shots record, medicine timer, new foods, milk stash) · **Bedtime** (picture routine chart kids tap through) · **Firsts** (memory book with photos) |
 | **Family** | **Places** (doctors on a map with call and directions) · **People** · **Emergency** (numbers + family emergency plan card) · **Sitter** (babysitter info sheet maker) · **Plans** (to-dos, mom's health, paperwork, checklists, birth plan, baby names) |
 
+**Up to 6 children:** twins, triplets, or siblings over the years — each with a name, color, due or birth date, gender (Boy or Girl, changeable once), their own log, growth chart, bedtime chart, milestones and checkups.
+
+**Pregnancy tools (on Today while expecting):** It's time (Google Maps directions from where you are to your hospital, call and text buttons), contraction timer with 5-1-1 check, kick counter, birth plan, baby names, hospital bag.
+
+**Comfort & privacy:** PIN lock, dim red night mode, backup reminders, feeding and medicine reminders (Android app), a how-to tour, and a tip jar in Settings (PayPal, Cash App).
+
+**Shop links:** checklist items you might buy have an Amazon link with the Associates tag; items parents add get one too. All Amazon links go through `www/js/shop.js`; the tag lives in `www/js/config.js`. As an Amazon Associate I earn from qualifying purchases.
+
 ## How the two phones sync (no servers)
 
 1. Both phones on the **same Wi-Fi**, or one phone connected to the other's **hotspot**.
