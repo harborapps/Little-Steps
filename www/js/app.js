@@ -105,7 +105,7 @@ function renderToday(el) {
     html += `<div class="card"><div class="hero"><div>
         <div class="muted small">${multi || b.kid.name ? esc(b.name) + ' · ' : ''}${b.kid.gender ? esc(genderLabel(b.kid.gender)) + ' · ' : ''}Due ${esc(fmtDate(b.dueDate, { month: 'long', day: 'numeric', year: 'numeric' }))}</div>
         <div class="big">${b.week < 0 ? '—' : `Week ${b.week}`}</div>
-        <div class="muted">${b.week >= 0 ? `${b.day} day${b.day === 1 ? '' : 's'} · ` : ''}${left > 0 ? `${left} days to go` : left === 0 ? 'Due today' : `${-left} days past due`}</div>
+        <div class="muted">${b.week >= 0 ? `${b.day} day${b.day === 1 ? '' : 's'} · ` : ''}${left > 0 ? `${left} day${left === 1 ? '' : 's'} to go` : left === 0 ? 'Due today' : `${-left} day${left === -1 ? '' : 's'} past due`}</div>
         <div class="size">About the size of a ${esc(size)}</div></div>
         ${ring(b.pregDays / 280, kidColor)}</div>
         <p class="small" style="margin-top:12px">${esc(note)}</p>
